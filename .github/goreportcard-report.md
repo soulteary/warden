@@ -5,7 +5,7 @@
 | Metric | Value |
 | ------ | ----- |
 | Files | 320 |
-| Issues | 4 |
+| Issues | 3 |
 
 ## Checks
 
@@ -14,7 +14,7 @@
 | gofmt | 100% |
 | go_vet | 100% |
 | ineffassign | 100% |
-| gocyclo | 98% |
+| gocyclo | 99% |
 | license | 100% |
 | misspell | 100% |
 
@@ -22,14 +22,12 @@
 
 ### gocyclo
 
+- `main.go`
+  - Line 124: cyclomatic complexity 17 for function NewApp
 - `version_command_test.go`
   - Line 61: cyclomatic complexity 22 for function TestVersionCommandBinaryEarlyExit
 - `internal/middleware/hmac.go`
   - Line 217: cyclomatic complexity 18 for function verifyHMAC
-- `main.go`
-  - Line 124: cyclomatic complexity 17 for function NewApp
-- `snapshot.go`
-  - Line 240: cyclomatic complexity 16 for function classifyRefreshReason
 
 ---
 
