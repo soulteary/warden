@@ -15,7 +15,7 @@
 
 | Package | Status | Tests | Failed | Coverage |
 | --- | --- | --- | --- | --- |
-| . | pass | 235 | 0 | 93.18% |
+| . | pass | 235 | 0 | 93.19% |
 | internal/auditlog | pass | 6 | 0 | 91.57% |
 | internal/cache | pass | 89 | 0 | 97.05% |
 | internal/cmd | pass | 112 | 0 | 98.68% |

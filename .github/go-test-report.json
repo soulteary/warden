@@ -7,8 +7,8 @@
     "skipped": 9
   },
   "coverage": {
-    "covered_statements": 5461,
-    "total_statements": 5637,
+    "covered_statements": 5463,
+    "total_statements": 5639,
     "percentage": 96.88,
     "threshold": 95
   },
@@ -18,7 +18,7 @@
       "status": "pass",
       "tests": 235,
       "failed": 0,
-      "coverage": 93.18
+      "coverage": 93.19
     },
     {
       "name": "internal/auditlog",
