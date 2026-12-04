@@ -159,22 +159,7 @@ func NewApp(cfg *cmd.Config) *App {
 	app.publishToRedis = app.publishRedisSnapshots
 	app.loadFromRedis = app.readRedisUserCache
 	app.redisCacheExists = app.readRedisUserCacheExists
-	// ValidateConfig rejects an unrecognized policy during normal startup; direct NewApp
-	// callers fall back to the documented default rather than to an undefined value.
-	policy, policyOK := config.ParseEmptyRulesetPolicy(cfg.EmptyRulesetPolicy)
-	if !policyOK {
-		app.log.Warn().
-			Str("value", cfg.EmptyRulesetPolicy).
-			Msg("Unknown EMPTY_RULESET_POLICY; falling back to consistency-first")
-	}
-	app.emptyRulesetPolicy = policy
-	if policy.KeepsLastKnownGood() {
-		// A deliberate, security-relevant opt-out: confirm it took effect and name the
-		// trade-off once at startup, so it is never an invisible setting.
-		app.log.Info().
-			Str("empty_ruleset_policy", policy.String()).
-			Msg(i18n.TWithLang(i18n.LangZH, "log.empty_ruleset_policy_availability_first"))
-	}
+	app.configureEmptyRulesetPolicy(cfg.EmptyRulesetPolicy)
 	if recoveryErr != nil {
 		app.log.Warn().Err(recoveryErr).Msg("invalid REDIS_SNAPSHOT_RECOVERY; using bootstrap")
 	}
@@ -272,6 +257,25 @@ func NewApp(cfg *cmd.Config) *App {
 	app.rateLimiter = middleware.NewRateLimits(cfg.RateLimit, cfg.RateLimitAuthenticated, cfg.RateLimitWindow)
 
 	return app
+}
+
+func (app *App) configureEmptyRulesetPolicy(value string) {
+	// ValidateConfig rejects an unrecognized policy during normal startup; direct NewApp
+	// callers fall back to the documented default rather than to an undefined value.
+	policy, policyOK := config.ParseEmptyRulesetPolicy(value)
+	if !policyOK {
+		app.log.Warn().
+			Str("value", value).
+			Msg("Unknown EMPTY_RULESET_POLICY; falling back to consistency-first")
+	}
+	app.emptyRulesetPolicy = policy
+	if policy.KeepsLastKnownGood() {
+		// A deliberate, security-relevant opt-out: confirm it took effect and name the
+		// trade-off once at startup, so it is never an invisible setting.
+		app.log.Info().
+			Str("empty_ruleset_policy", policy.String()).
+			Msg(i18n.TWithLang(i18n.LangZH, "log.empty_ruleset_policy_availability_first"))
+	}
 }
 
 // reportIdentityDiagnostics runs a read-only (report-only) identity validation over the

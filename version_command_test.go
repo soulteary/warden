@@ -58,7 +58,8 @@ func TestVersionCommandWriteFailureDoesNotFallThrough(t *testing.T) {
 	}
 }
 
-func TestVersionCommandBinaryEarlyExit(t *testing.T) {
+func buildVersionCommandFixture(t *testing.T) string {
+	t.Helper()
 	goTool, err := exec.LookPath("go")
 	if err != nil {
 		t.Fatal("Go tool required to verify the real linker metadata path")
@@ -67,7 +68,7 @@ func TestVersionCommandBinaryEarlyExit(t *testing.T) {
 	// writes and how it exits, so the limits are sized for a loaded machine: the
 	// first start of a freshly linked binary alone has been seen to take longer
 	// than five seconds there.
-	const buildLimit, runLimit = 10 * time.Minute, 2 * time.Minute
+	const buildLimit = 10 * time.Minute
 	ctx, cancel := context.WithTimeout(context.Background(), buildLimit)
 	defer cancel()
 	binary := filepath.Join(t.TempDir(), "warden-version-test")
@@ -87,11 +88,17 @@ func TestVersionCommandBinaryEarlyExit(t *testing.T) {
 		}
 		t.Fatalf("build version fixture: %v\n%s", buildErr, output)
 	}
+	return binary
+}
+
+func TestVersionCommandBinaryEarlyExit(t *testing.T) {
+	binary := buildVersionCommandFixture(t)
 	// No inherited application configuration or secrets. If startup is reached,
 	// this nonexistent config must fail before any service can be initialized.
 	env := []string{"CONFIG_FILE=" + filepath.Join(t.TempDir(), "absent.json"), "REDIS_ENABLED=true", "REDIS_ADDR=127.0.0.1:1"}
 	run := func(args []string, stdout io.Writer) (string, error) {
 		t.Helper()
+		const runLimit = 2 * time.Minute
 		probe, stop := context.WithTimeout(context.Background(), runLimit)
 		defer stop()
 		// #nosec G204 -- binary was built above in this test's owned t.TempDir; arguments are fixed test cases.
@@ -113,13 +120,7 @@ func TestVersionCommandBinaryEarlyExit(t *testing.T) {
 	if err != nil || stderr != "" {
 		t.Fatalf("metadata-only command failed: %v stderr=%q", err, stderr)
 	}
-	var got version.Info
-	if decodeErr := json.Unmarshal(output.Bytes(), &got); decodeErr != nil {
-		t.Fatal("expected only JSON metadata, without the startup banner")
-	}
-	if got.Version != "version-command-test" || got.Commit != "synthetic-full-commit" || got.BuildDate != "synthetic-build-date" || got.GoVersion == "" || got.Platform == "" {
-		t.Fatal("real program did not report its actual synthetic linker metadata")
-	}
+	assertVersionFixtureMetadata(t, output.Bytes())
 	output.Reset()
 	stderr, err = run([]string{"--version", "--port", "8080"}, &output)
 	if err == nil || stderr != "warden: version command failed\n" || output.Len() != 0 {
@@ -137,5 +138,16 @@ func TestVersionCommandBinaryEarlyExit(t *testing.T) {
 	stderr, err = run([]string{"--version"}, badOutput)
 	if err == nil || stderr != "warden: version command failed\n" {
 		t.Fatal("real stdout failure must exit nonzero without entering application startup")
+	}
+}
+
+func assertVersionFixtureMetadata(t *testing.T, output []byte) {
+	t.Helper()
+	var got version.Info
+	if decodeErr := json.Unmarshal(output, &got); decodeErr != nil {
+		t.Fatal("expected only JSON metadata, without the startup banner")
+	}
+	if got.Version != "version-command-test" || got.Commit != "synthetic-full-commit" || got.BuildDate != "synthetic-build-date" || got.GoVersion == "" || got.Platform == "" {
+		t.Fatal("real program did not report its actual synthetic linker metadata")
 	}
 }
