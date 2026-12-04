@@ -304,6 +304,8 @@ jobs:
           push: false
           load: true
           tags: warden:test
+          # Refresh Alpine packages before the vulnerability scan.
+          no-cache-filters: runtime
           build-args: |
             VERSION=${{ steps.version.outputs.version }}
             COMMIT=${{ steps.version.outputs.commit }}

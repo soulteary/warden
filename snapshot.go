@@ -254,8 +254,12 @@ func classifyRefreshReason(err error) string {
 	case errors.Is(err, remote.ErrAddressPolicy):
 		return "address_policy"
 	}
-	// Coarse classification from the message without leaking specifics.
-	msg := strings.ToLower(err.Error())
+	return classifyRefreshMessage(err.Error())
+}
+
+// classifyRefreshMessage uses coarse labels without leaking the message.
+func classifyRefreshMessage(message string) string {
+	msg := strings.ToLower(message)
 	switch {
 	case strings.Contains(msg, "timeout") || strings.Contains(msg, "deadline"):
 		return "timeout"
