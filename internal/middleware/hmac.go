@@ -238,6 +238,10 @@ func verifyHMAC(cfg HMACConfig, r *http.Request, sig, tsStr, keyID string) bool 
 		return false
 	}
 
+	return cfg.verifySignatureVersion(r, keyID, secret, sig, tsStr, bodyHash, ts)
+}
+
+func (cfg *HMACConfig) verifySignatureVersion(r *http.Request, keyID, secret, sig, tsStr, bodyHash string, ts int64) bool {
 	version := r.Header.Get(headerVersion)
 	nonce := r.Header.Get(headerNonce)
 
