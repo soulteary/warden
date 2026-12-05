@@ -14,6 +14,10 @@
 
 ## [Unreleased]
 
+## [1.9.3] - 2026-12-05
+
+Warden now builds with the latest patch releases of its request handling, caching, audit, and telemetry modules. [Dependency changes](docs/releases/v1.9.3.md)
+
 ## [1.9.2] - 2026-11-26
 
 ### Dependencies
