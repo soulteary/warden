@@ -44,7 +44,7 @@ RUN if [ "$ENABLE_UPX" = "1" ] && command -v upx > /dev/null 2>&1; then \
 
 
 # 高保证：可将 tag 追加 @sha256:<digest> 固定运行时基础镜像。
-FROM alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS runtime
+FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 
 # Refresh packages from the pinned Alpine release before adding runtime tools. This
 # keeps the image on the latest patched package revision (including OpenSSL fixes)
