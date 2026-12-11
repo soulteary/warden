@@ -4,8 +4,8 @@
 # 基础镜像已固定到明确版本；高保证场景可进一步固定 digest（见下方注释）。
 
 # 高保证：将 tag 追加 @sha256:<digest> 以固定不可变镜像，例如：
-#   FROM golang:1.27.4-alpine3.24@sha256:<digest> AS builder
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+#   FROM golang:1.27.5-alpine3.24@sha256:<digest> AS builder
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
 
 # 仅安装构建期需要的工具；upx 仅在显式开启时使用（见 ENABLE_UPX）。
 RUN apk add --no-cache git bash gcc musl-dev upx

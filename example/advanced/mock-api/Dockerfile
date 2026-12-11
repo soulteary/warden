@@ -2,7 +2,7 @@
 #
 # 演示用 Mock API：多阶段构建，运行阶段以非 root 用户运行。
 # 二进制在构建期生成，不再提交到版本库（见仓库 .gitignore）。
-FROM golang:1.27.4-alpine3.24@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS builder
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS builder
 
 WORKDIR /app
 

@@ -13,7 +13,7 @@ Current release: **v1.9.3** — [upgrade and rollback notes](docs/releases/v1.9.
 
 A high-performance AllowList user data service that supports data synchronization and merging from local and remote configuration sources.
 
-Warden continues to use Go's `net/http` server. Its shared kit dependencies use their Fiber v3-compatible v2 module lines, so Fiber v2 is no longer present in the module graph. Building from source requires Go 1.27.4 or later.
+Warden continues to use Go's `net/http` server. Its shared kit dependencies use their Fiber v3-compatible v2 module lines, so Fiber v2 is no longer present in the module graph. Building from source requires Go 1.27.5 or later.
 
 ![Warden](.github/assets/banner.jpg)
 
