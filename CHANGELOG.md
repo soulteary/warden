@@ -14,6 +14,10 @@
 
 ## [Unreleased]
 
+## [1.9.6] - 2026-12-30
+
+Warden updates the shared Go modules used for caching, parsing, request handling and telemetry. The snapshot and replica integration jobs now run against Redis 8.12.2. [Dependency changes](docs/releases/v1.9.6.md)
+
 ## [1.9.3] - 2026-12-05
 
 Warden now builds with the latest patch releases of its request handling, caching, audit, and telemetry modules. [Dependency changes](docs/releases/v1.9.3.md)
